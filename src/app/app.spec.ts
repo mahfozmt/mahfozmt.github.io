@@ -127,10 +127,14 @@ describe('App', () => {
 
   it('gives every image alternative text', () => {
     const images = Array.from(root.querySelectorAll('img'));
+    const contentImages = images.filter((image) => !image.closest('[aria-hidden="true"]'));
 
-    expect(images.length).toBeGreaterThanOrEqual(3);
-    for (const image of images) {
+    expect(contentImages.length).toBeGreaterThanOrEqual(3);
+    for (const image of contentImages) {
       expect(image.getAttribute('alt')?.trim()).toBeTruthy();
+    }
+    for (const image of images.filter((img) => img.closest('[aria-hidden="true"]'))) {
+      expect(image.getAttribute('alt')).toBe('');
     }
   });
 
